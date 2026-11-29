@@ -1748,3 +1748,10 @@ Google had 19 impressions and no click. TCG Prices already had the three games a
   Union Arena, Fusion World and Digimon (`sisters.ts` there), the 100 eurozone shops of today included. The Monday
   release stays, for the alert feed and the sitemap. The domain keeps renewing.
 - The ops monitor's "Merged into TCG Prices" check fails if `/`, a game hub or a sealed hub stops 301ing there.
+
+## 2026-11-29 — Prime Protector is asked for prices as Austria
+
+Prime Protector (primeprotector.at), one of the eurozone shops of the EU sweep (2026-11-26), failed the import's currency
+check every day since: asked with `?country=ES` (the eurozone default in `countryOf`) its Shopify Markets answers in US
+dollars, so the import refused it. Asked as `AT` it charges EUR (Gundam Compare #281, MTG Compare). Its row now carries
+`country: "AT"`; every other eurozone store keeps ES (`tests/store-country.test.ts`). The currency check is unchanged.

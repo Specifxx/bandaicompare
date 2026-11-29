@@ -248,7 +248,7 @@ export const STORES: StoreConfig[] = [
   { key: "pokefamily", name: "PokeFamily", base: "https://pokefamily.nl", market: "EU", collections: ["digimon"], kind: "sealed" },
   { key: "pokemillon", name: "POKEMILLON - La Tienda Pokémon", base: "https://www.pokemillon.com", market: "EU", collections: ["union-arena","dragon-ball","digimon"], kind: "both" },
   { key: "poneglyphcards", name: "PoneglyphCards", base: "https://poneglyphcards.it", market: "EU", collections: ["starter-deck-dragonball-eng","box-digimon-eng"], kind: "sealed" },
-  { key: "primeprotector", name: "Prime Protector", base: "https://primeprotector.at", market: "EU", collections: ["dragon-ball-super-fusion-world"], kind: "sealed" },
+  { key: "primeprotector", name: "Prime Protector", base: "https://primeprotector.at", market: "EU", country: "AT", collections: ["dragon-ball-super-fusion-world"], kind: "sealed" },
   { key: "psydeck", name: "Psydeck", base: "https://psydeck.com", market: "EU", collections: ["dragon-ball-super-fusion-world"], kind: "sealed" },
   { key: "ronintcg", name: "Ronin il Covo dei Samurai", base: "https://ronintcg.it", market: "EU", collections: ["digimon"], kind: "sealed" },
   { key: "sarumangames", name: "Saruman Games", base: "https://sarumangames.es", market: "EU", collections: ["dbscg-fusion-world"], kind: "sealed" },

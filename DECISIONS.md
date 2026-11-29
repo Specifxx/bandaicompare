@@ -1755,3 +1755,17 @@ Prime Protector (primeprotector.at), one of the eurozone shops of the EU sweep (
 check every day since: asked with `?country=ES` (the eurozone default in `countryOf`) its Shopify Markets answers in US
 dollars, so the import refused it. Asked as `AT` it charges EUR (Gundam Compare #281, MTG Compare). Its row now carries
 `country: "AT"`; every other eurozone store keeps ES (`tests/store-country.test.ts`). The currency check is unchanged.
+
+## 2026-11-29 — European shops' Display and Booster titles (the feed TCG Prices reads)
+
+As YGO Compare, Gundam Compare and TCG Prices the same day. This import is still the store price feed for TCG Prices'
+Union Arena, Fusion World and Digimon, and the 26 Nov EU sweep's shops say "Display" for the booster box and a lone
+"Booster" for one pack. `sealedTitle` in `lib/import/match.ts` spells those out, and `matchSealed` tries it ONLY when the
+title as written matched nothing (no earlier match moves). Because three games share one index, a spelled-out title that
+names a game (Union Arena, Dragon Ball / Fusion World, Digimon) must land on that game's product: "Dragon Ball Super: Wild
+Resurgence (BT21) - Display" is not Digimon's Resurgence box. A bare upper-case DE/FR/IT/ES/PT refuses.
+
+Two refusals found on the way: `isForeign` now reads a bracketed "(DE)", "[FR]" (`FOREIGN_TAG`; inside FOREIGN's `\b…\b`
+it never matched after a space) and the German and Spanish names of languages ("Japanisch", "Japonés", "Japonais"…), so a
+"24er Display Japanisch" can never sit on the English box's page. On the 723 probe sample titles: 39 English listings
+now match, no earlier match changed.

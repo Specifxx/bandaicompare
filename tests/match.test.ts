@@ -210,3 +210,38 @@ test("sealed: starter deck number as a store code, or left out", () => {
   assert.equal(id("Dragon Ball Super Fusion World Starter Deck 1: Son Goku [FS01]"), 46);
   assert.equal(id("Dragon Ball Super Fusion World Son Goku Starter Deck FS06"), null);
 });
+
+test("European shops' Display and Booster titles; language tags and German language words (EU sweep, 2026-11-29)", async () => {
+  const { isForeign } = await import("@/lib/import/match");
+  const bsets: SetInfo[] = [
+    { ...set(50, "Brightness of Hope"), line: "fw" },
+    { ...set(51, "Resurgence"), line: "dg" },
+    { ...set(52, "Cyber Eden"), line: "dg" },
+  ];
+  const bidx = buildIndex(
+    [
+      sealed(1, "Brightness of Hope Booster Box", 50),
+      sealed(2, "Brightness of Hope Booster Pack", 50),
+      sealed(3, "Resurgence Booster Box", 51),
+      sealed(4, "Cyber Eden Booster Box", 52),
+      sealed(5, "Cyber Eden Booster Pack", 52),
+    ],
+    bsets,
+    "series",
+  );
+  const id = (t: string) => matchSealed(t, bidx)?.product.id ?? null;
+  // "Display" is the booster box, a lone "Booster" one pack (Nerdbank, Spielewelt, Lorenzone, Card Club).
+  assert.equal(id("Dragon Ball Super Card Game Fusion World Brightness of Hope Display - EN"), 1);
+  assert.equal(id("Digimon - BT22 Cyber Eden Display - englisch"), 4);
+  assert.equal(id("Booster - Cyber Eden / BT-22 (Anglais)"), 5);
+  assert.equal(id("Dragon Ball Super Card Game – Fusion World – FB11: Brightness of Hope – Booster (EN)"), 2);
+  // A spelled-out title naming another game is no match: Dragon Ball's Wild Resurgence is not Digimon's Resurgence.
+  assert.equal(id("Dragon Ball Super: Wild Resurgence (BT21) - Display (ENG)"), null);
+  // Never a count of boosters, a bare DE, a bracketed tag or a German or Spanish language word.
+  assert.equal(id("Digimon Cyber Eden 3 Booster"), null);
+  assert.equal(id("Digimon Cyber Eden Display DE"), null);
+  assert.equal(id("Digimon Cyber Eden Booster Box (DE)"), null);
+  assert.ok(isForeign("Dragon Ball Super Fusion World Brightness of Hope 24er Display Japanisch"));
+  assert.ok(isForeign("Caja Fusion World FB11 Brightness of Hope - Japonés"));
+  assert.equal(isForeign("Digimon Cyber Eden Booster Box (EN/DE)"), false);
+});

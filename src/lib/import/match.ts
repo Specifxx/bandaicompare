@@ -31,6 +31,8 @@ export interface MatchIndex {
   bySetName: Map<string, Product[]>;
   /** set code ("13", "Q1") and name initials ("TFC") → set ids */
   setByCode: Map<string, number[]>;
+  /** set id -> its SITE.lines game, on a multi-game site. */
+  setLine?: Map<number, string>;
   sealed: Product[];
   setName: Map<number, string[]>;
   style: NumberStyle;
@@ -269,7 +271,8 @@ export function buildIndex(products: Product[], sets: SetInfo[], style: NumberSt
   const rarities = opts.rarityMustAgree
     ? rarityPatterns(products.map((p) => p.rarity).filter((r): r is string => !!r), opts.rarityAliases)
     : null;
-  return { byNumber, bySetNumber, bySetName, setByCode, sealed, setName, style, rarities, editions, setEdition };
+  const setLine = new Map(sets.filter((x) => x.line).map((x) => [x.id, x.line!] as [number, string]));
+  return { byNumber, bySetNumber, bySetName, setByCode, sealed, setName, style, rarities, editions, setEdition, setLine };
 }
 
 function overlap(need: string[], have: Set<string>): number {
@@ -287,9 +290,12 @@ export interface MatchResult {
 // "JPN" was missing until 2026-11-08 (Gundam Compare: a store's "... [GD06]
 // JPN" box at a third of the price sat on the English box's page). Japanese,
 // Chinese and Korean script count too.
-const FOREIGN = /\b(japanese|japan|jpn|jap|jp|chinese|simplified|traditional|chn|french|fran[cç]ais|german|deutsch|italian|italiano|spanish|espa[nñ]ol|korean|kor|portuguese|thai|indonesian|\(fr\)|\(de\)|\(it\)|\(jp\)|\(cn\)|\(kr\))\b/i;
+const FOREIGN = /\b(japanese|japan|jpn|jap|jp|chinese|simplified|traditional|chn|french|fran[cç]ais|german|deutsch|italian|italiano|spanish|espa[nñ]ol|korean|kor|portuguese|thai|indonesian|japanisch|koreanisch|chinesisch|italienisch|spanisch|franz(?:ö|oe|o)sisch|japonais|giapponese|japon[eé]s)\b/i;
+// "(DE)" and "[FR]" sat inside FOREIGN's \b…\b until 2026-11-29, where a bracket after a space never matched:
+// "Booster Box (DE)" read as English. A bracketed language tag is read on its own; "(EN/DE)" is two languages.
+const FOREIGN_TAG = /[([](fr|de|it|es|pt|jp|cn|kr)[)\]]/i;
 const CJK = /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/;
-export const isForeign = (title: string) => FOREIGN.test(title) || CJK.test(title);
+export const isForeign = (title: string) => FOREIGN.test(title) || FOREIGN_TAG.test(title) || CJK.test(title);
 
 /** The listing's own URL slug ("...-gd06-jpn"): a store that keeps the
  *  language only in the handle is still a foreign product. Read for the
@@ -430,7 +436,33 @@ function setNamed(setTokens: string[], have: Set<string>, title: string): boolea
   return setTokens.every((t) => have.has(t) || (/^\d+$/.test(t) && (codes.has(Number(t)) || !numbered)));
 }
 
+/** European shops name sealed product their own market's way (EU sweep, 2026-11-29, as YGO Compare and TCG Prices):
+ *  "Display" with no box word for the booster box, a lone "Booster" for one pack. Tried ONLY when the title as written
+ *  matched nothing, so no earlier match moves; a bare upper-case DE/FR/IT/ES/PT refuses (German and French shops print
+ *  their own language's product that way). tests/match.test.ts carries every format. */
+export function sealedTitle(title: string): string {
+  if (/(?<![A-Za-z])(DE|FR|IT|ES|PT)(?![A-Za-z])/.test(title)) return title;
+  let t = title;
+  const type = sealedTypeOf(t);
+  if (type === "Other" && /\bdisplay\b/i.test(t) && !/\bbox\b|\bcase\b|starter|deck/i.test(t)) t = `${t} Booster Box`;
+  else if ((type === "Other" || type === "Booster Pack") && /\bbooster\b/i.test(t) && !/\bpacks?\b|\bboosters\b|\d+\s*x?\s*booster|\bbox\b|bo[iî]te|caja|scatola|\blot\b|\bbattle\b|display/i.test(t)) t = `${t} Booster Pack`;
+  return t;
+}
+
 export function matchSealed(title: string, idx: MatchIndex): MatchResult | null {
+  const own = matchSealedAs(title, idx);
+  if (own || isForeign(title)) return own;
+  const spelled = sealedTitle(title);
+  const m = spelled === title ? null : matchSealedAs(spelled, idx);
+  // Three games share one index: a spelled-out title that names a game must be that game's product
+  // ("Dragon Ball Super: Wild Resurgence (BT21) - Display" is not Digimon's Resurgence box).
+  const line = m && idx.setLine?.get(m.product.setId);
+  if (m && line) for (const [id, re] of LINE_WORDS) if (id !== line && re.test(title)) return null;
+  return m;
+}
+const LINE_WORDS: [string, RegExp][] = [["ua", /union\s*arena/i], ["fw", /dragon\s*ball|fusion\s*world/i], ["dg", /digimon/i]];
+
+function matchSealedAs(title: string, idx: MatchIndex): MatchResult | null {
   if (isForeign(title)) return null;
   const have = new Set(tokens(title).filter((t) => !STOP.has(t) || t === "booster"));
   const type = sealedTypeOf(title);

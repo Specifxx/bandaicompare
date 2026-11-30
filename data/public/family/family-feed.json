@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "bandai",
- "generatedAt": "2026-11-29T11:59:23.334Z",
+ "generatedAt": "2026-11-30T13:40:48.063Z",
  "links": {
   "US": {
    "deals": "https://bandaicompare.com/black-friday",
@@ -19,7 +19,7 @@
    "currency": "USD",
    "store": "Dynamic Card Collectors",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/635348_200w.jpg",
-   "refCents": 7880,
+   "refCents": 7884,
    "refLabel": "TCGplayer market price",
    "savingPct": 24
   },
@@ -33,9 +33,9 @@
    "currency": "USD",
    "store": "Devastation Store",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/624229_200w.jpg",
-   "refCents": 9012,
+   "refCents": 9122,
    "refLabel": "TCGplayer market price",
-   "savingPct": 22
+   "savingPct": 23
   },
   {
    "kind": "deal",
@@ -55,28 +55,29 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
-   "title": "Ignition of X Booster Box",
-   "url": "https://bandaicompare.com/card/ignition-of-x-booster-box",
-   "cents": 7999,
-   "currency": "USD",
-   "store": "Phantomich",
-   "refCents": 9437,
-   "refLabel": "TCGplayer market price",
-   "savingPct": 15
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
    "title": "Ultra Limit Booster Box",
    "url": "https://bandaicompare.com/card/ultra-limit-booster-box",
    "cents": 12999,
    "currency": "USD",
    "store": "Game-O-Storus",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/565626_200w.jpg",
-   "refCents": 14797,
+   "refCents": 14653,
    "refLabel": "TCGplayer market price",
-   "savingPct": 12
+   "savingPct": 11
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
+   "title": "Chain of Liberation Booster Box",
+   "url": "https://bandaicompare.com/card/chain-of-liberation-booster-box",
+   "cents": 14000,
+   "currency": "USD",
+   "store": "Dragon Egg Games",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/601119_200w.jpg",
+   "refCents": 15485,
+   "refLabel": "TCGplayer market price",
+   "savingPct": 10
   },
   {
    "kind": "deal",

@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "bandai",
- "generatedAt": "2026-11-30T13:40:48.063Z",
+ "generatedAt": "2026-12-01T21:06:02.276Z",
  "links": {
   "US": {
    "deals": "https://bandaicompare.com/black-friday",
@@ -13,29 +13,29 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
-   "title": "Yu Yu Hakusho: Ghost Files - Booster Box",
-   "url": "https://bandaicompare.com/card/yu-yu-hakusho-ghost-files-booster-box",
-   "cents": 6000,
-   "currency": "USD",
-   "store": "Dynamic Card Collectors",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/635348_200w.jpg",
-   "refCents": 7884,
-   "refLabel": "TCGplayer market price",
-   "savingPct": 24
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
    "title": "HUNTER X HUNTER Vol.2 - Booster Box",
    "url": "https://bandaicompare.com/card/hunter-x-hunter-vol-2-booster-box",
    "cents": 7000,
    "currency": "USD",
    "store": "Devastation Store",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/624229_200w.jpg",
-   "refCents": 9122,
+   "refCents": 9308,
    "refLabel": "TCGplayer market price",
-   "savingPct": 23
+   "savingPct": 25
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
+   "title": "Yu Yu Hakusho: Ghost Files - Booster Box",
+   "url": "https://bandaicompare.com/card/yu-yu-hakusho-ghost-files-booster-box",
+   "cents": 6000,
+   "currency": "USD",
+   "store": "Dynamic Card Collectors",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/635348_200w.jpg",
+   "refCents": 7896,
+   "refLabel": "TCGplayer market price",
+   "savingPct": 24
   },
   {
    "kind": "deal",
@@ -47,7 +47,7 @@
    "currency": "USD",
    "store": "Dynamic Card Collectors",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/625081_200w.jpg",
-   "refCents": 9888,
+   "refCents": 9884,
    "refLabel": "TCGplayer market price",
    "savingPct": 19
   },
@@ -61,7 +61,7 @@
    "currency": "USD",
    "store": "Game-O-Storus",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/565626_200w.jpg",
-   "refCents": 14653,
+   "refCents": 14576,
    "refLabel": "TCGplayer market price",
    "savingPct": 11
   },
@@ -102,6 +102,7 @@
    "cents": 1999,
    "currency": "USD",
    "store": "jawbreakers",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/730029_200w.jpg",
    "releaseDate": "2026-12-04"
   },
   {
@@ -113,6 +114,7 @@
    "cents": 1999,
    "currency": "USD",
    "store": "jawbreakers",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/730026_200w.jpg",
    "releaseDate": "2026-12-04"
   },
   {
@@ -132,9 +134,9 @@
    "region": "US",
    "title": "Reach the God Booster Box",
    "url": "https://bandaicompare.com/preorders/reach-the-god",
-   "cents": 14499,
+   "cents": 11976,
    "currency": "USD",
-   "store": "COLLECTION REALM",
+   "store": "Gamers Guild AZ",
    "releaseDate": "2026-12-11"
   },
   {

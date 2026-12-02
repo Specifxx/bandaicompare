@@ -29,6 +29,8 @@ export function GET(_req: Request, { params }: { params: { slug: string } }) {
       id: p.id,
       offers: priceOf(p.id).offers,
       fx: meta()?.fx ?? { USD: 1 },
+      // When the prices were last checked (Meta.updatedAt): the quick view's rows show "In stock as of …" from it (BUG-08).
+      checkedAt: meta()?.updatedAt ?? null,
       // The price history chart under the rows (2026-11-19): TCGplayer's market series, the cheapest store price per market, and the data's last day.
       history: historyOf(p),
       lows: storeLowsOf(p),

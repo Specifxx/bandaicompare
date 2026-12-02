@@ -20,6 +20,7 @@ import { PriceAlert } from "@/components/PriceAlert";
 import { WatchPrice } from "@/components/WatchPrice";
 import { SeenPrice } from "@/components/SinceLastVisit";
 import { lowestByMarket } from "@/lib/alert-feed";
+import { priceRows, totalCents } from "@/lib/price-rows";
 import { CardStickyBuyBar, CardTopBuy, CheckedAgo } from "@/components/CardBuy";
 import { EbayCallout } from "@/components/EbayCallout";
 import { PriceHistory } from "@/components/PriceHistory";
@@ -93,6 +94,7 @@ export default function CardPage({ params }: { params: { slug: string } }) {
   const set = setById(p.setId);
   const e = priceOf(p.id);
   const ref = refCents(p.id);
+  const best = priceRows(e.offers, "US").cheapest;
   const m = meta();
   const series = historyOf(p);
   const name = shortName(p.name);
@@ -186,7 +188,9 @@ export default function CardPage({ params }: { params: { slug: string } }) {
               <ShareButton path={`/card/${p.slug}`} name={`${name}${p.number ? ` ${p.number}` : ""}`} medium={p.kind === "sealed" ? "sealed" : "card"} offers={e.offers} compact className="mt-1" />
             </div>
             <div className="mt-3 flex flex-wrap items-baseline gap-x-6 gap-y-2">
-              {ref ? (
+              {best ? (
+                <p><span className="tabular font-display text-3xl font-bold text-ink">{money(totalCents(best))}</span> <span className="text-sm text-muted">cheapest at {sourceNameServer(best)}</span>{ref ? <span className="ml-2 text-sm text-muted">· TCGplayer market {money(ref)}</span> : null}</p>
+              ) : ref ? (
                 <p><span className="tabular font-display text-3xl font-bold text-ink">{money(ref)}</span> <span className="text-sm text-muted">TCGplayer market</span></p>
               ) : (
                 <p className="text-sm text-muted">No TCGplayer market price yet</p>
@@ -196,7 +200,7 @@ export default function CardPage({ params }: { params: { slug: string } }) {
               )}
               <p className="text-sm text-muted">{inStock.length ? `${inStock.length} in-stock listing${inStock.length === 1 ? "" : "s"} worldwide` : "No in-stock listings right now"}</p>
             </div>
-            <CardTopBuy offers={e.offers} productId={p.id} ebayQuery={`${SITE.ebay.query} ${name} ${p.number ?? ""}`.trim()} />
+            <CardTopBuy offers={e.offers} productId={p.id} ebayQuery={`${SITE.ebay.query} ${name} ${p.number ?? ""}`.trim()} checkedAt={m?.updatedAt ?? null} />
             <VaultOwn id={p.id} name={`${name}${p.number ? ` ${p.number}` : ""}`} href={`/card/${p.slug}`} image={p.image ? imageAt(p.image, "200w") : null} prices={lowestByMarket(e.offers)} className="mt-3" />
             {Object.keys(e.tcg).length > 1 && (
               <p className="mt-2 flex flex-wrap gap-2 text-xs">
@@ -214,7 +218,7 @@ export default function CardPage({ params }: { params: { slug: string } }) {
               <CheckedAgo at={m?.updatedAt} />
             </div>
             <div className="mb-3"><EbayCallout offers={e.offers} productId={p.id} query={`${SITE.ebay.query} ${name} ${p.number ?? ""}`.trim()} /></div>
-            <PriceTable offers={e.offers} fx={m?.fx ?? { USD: 1 }} productId={p.id} page="card" amazon={amazon} image={p.image ? imageAt(p.image, "200w") : null} product={`${name}${p.number ? ` ${p.number}` : ""}`} />
+<PriceTable offers={e.offers} fx={m?.fx ?? { USD: 1 }} productId={p.id} page="card" amazon={amazon} image={p.image ? imageAt(p.image, "200w") : null} product={`${name}${p.number ? ` ${p.number}` : ""}`} checkedAt={m?.updatedAt ?? null} />
             {SITE.priceAlerts && <PriceAlert site={SITE.key} productId={p.id} prices={lowestByMarket(e.offers)} />}
           </section>
           {/* The one ad placement on a card page (owner, 2026-11-03): the small eBay + TCGplayer pair. Since 2026-11-10 it sits

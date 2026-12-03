@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "bandai",
- "generatedAt": "2026-12-01T21:06:02.276Z",
+ "generatedAt": "2026-12-03T02:17:48.388Z",
  "links": {
   "US": {
    "deals": "https://bandaicompare.com/black-friday",
@@ -9,6 +9,20 @@
   }
  },
  "items": [
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
+   "title": "My Hero Academia Special Booster - Booster Box",
+   "url": "https://bandaicompare.com/card/my-hero-academia-special-booster-booster-box",
+   "cents": 11999,
+   "currency": "USD",
+   "store": "Many Realms",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/714370_200w.jpg",
+   "refCents": 25727,
+   "refLabel": "TCGplayer market price",
+   "savingPct": 53
+  },
   {
    "kind": "deal",
    "cluster": "cards",
@@ -47,23 +61,9 @@
    "currency": "USD",
    "store": "Dynamic Card Collectors",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/625081_200w.jpg",
-   "refCents": 9884,
+   "refCents": 9870,
    "refLabel": "TCGplayer market price",
    "savingPct": 19
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
-   "title": "Ultra Limit Booster Box",
-   "url": "https://bandaicompare.com/card/ultra-limit-booster-box",
-   "cents": 12999,
-   "currency": "USD",
-   "store": "Game-O-Storus",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/565626_200w.jpg",
-   "refCents": 14576,
-   "refLabel": "TCGplayer market price",
-   "savingPct": 11
   },
   {
    "kind": "deal",
@@ -75,7 +75,7 @@
    "currency": "USD",
    "store": "Dragon Egg Games",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/601119_200w.jpg",
-   "refCents": 15485,
+   "refCents": 15631,
    "refLabel": "TCGplayer market price",
    "savingPct": 10
   },
@@ -101,7 +101,7 @@
    "url": "https://bandaicompare.com/preorders/starter-deck-25-rubeusdramon",
    "cents": 1999,
    "currency": "USD",
-   "store": "jawbreakers",
+   "store": "Gamers Paradise",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/730029_200w.jpg",
    "releaseDate": "2026-12-04"
   },
@@ -113,7 +113,7 @@
    "url": "https://bandaicompare.com/preorders/starter-deck-26-yukinamon",
    "cents": 1999,
    "currency": "USD",
-   "store": "jawbreakers",
+   "store": "Gamers Paradise",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/730026_200w.jpg",
    "releaseDate": "2026-12-04"
   },
@@ -143,24 +143,24 @@
    "kind": "preorder",
    "cluster": "cards",
    "region": "US",
+   "title": "UE25BT: My Hero Academia Special Booster Booster Box",
+   "url": "https://bandaicompare.com/preorders/ue25bt-my-hero-academia-special-booster",
+   "cents": 11999,
+   "currency": "USD",
+   "store": "Many Realms",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/714370_200w.jpg",
+   "releaseDate": "2026-12-11"
+  },
+  {
+   "kind": "preorder",
+   "cluster": "cards",
+   "region": "US",
    "title": "Starter Deck 13: The Saiyan Raised on Earth Starter Deck",
    "url": "https://bandaicompare.com/preorders/starter-deck-13-the-saiyan-raised-on-earth",
    "cents": 1599,
    "currency": "USD",
    "store": "Gamers Guild AZ",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/721534_200w.jpg",
-   "releaseDate": "2027-01-22"
-  },
-  {
-   "kind": "preorder",
-   "cluster": "cards",
-   "region": "US",
-   "title": "Starter Deck 14: The Prince of Saiyan Starter Deck",
-   "url": "https://bandaicompare.com/preorders/starter-deck-14-the-prince-of-saiyan",
-   "cents": 1599,
-   "currency": "USD",
-   "store": "Gamers Guild AZ",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/721537_200w.jpg",
    "releaseDate": "2027-01-22"
   }
  ]

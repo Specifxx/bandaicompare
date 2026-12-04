@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "bandai",
- "generatedAt": "2026-12-03T02:17:48.388Z",
+ "generatedAt": "2026-12-04T04:19:40.938Z",
  "links": {
   "US": {
    "deals": "https://bandaicompare.com/black-friday",
@@ -19,9 +19,9 @@
    "currency": "USD",
    "store": "Many Realms",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/714370_200w.jpg",
-   "refCents": 25727,
+   "refCents": 21151,
    "refLabel": "TCGplayer market price",
-   "savingPct": 53
+   "savingPct": 43
   },
   {
    "kind": "deal",
@@ -33,9 +33,9 @@
    "currency": "USD",
    "store": "Devastation Store",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/624229_200w.jpg",
-   "refCents": 9308,
+   "refCents": 9436,
    "refLabel": "TCGplayer market price",
-   "savingPct": 25
+   "savingPct": 26
   },
   {
    "kind": "deal",
@@ -47,7 +47,7 @@
    "currency": "USD",
    "store": "Dynamic Card Collectors",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/635348_200w.jpg",
-   "refCents": 7896,
+   "refCents": 7899,
    "refLabel": "TCGplayer market price",
    "savingPct": 24
   },
@@ -61,7 +61,7 @@
    "currency": "USD",
    "store": "Dynamic Card Collectors",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/625081_200w.jpg",
-   "refCents": 9870,
+   "refCents": 9860,
    "refLabel": "TCGplayer market price",
    "savingPct": 19
   },
@@ -92,30 +92,6 @@
    "refCents": 104749,
    "refLabel": "TCGplayer market price",
    "savingPct": 9
-  },
-  {
-   "kind": "preorder",
-   "cluster": "cards",
-   "region": "US",
-   "title": "Starter Deck 25: Rubeusdramon Starter Deck",
-   "url": "https://bandaicompare.com/preorders/starter-deck-25-rubeusdramon",
-   "cents": 1999,
-   "currency": "USD",
-   "store": "Gamers Paradise",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/730029_200w.jpg",
-   "releaseDate": "2026-12-04"
-  },
-  {
-   "kind": "preorder",
-   "cluster": "cards",
-   "region": "US",
-   "title": "Starter Deck 26: Yukinamon Starter Deck",
-   "url": "https://bandaicompare.com/preorders/starter-deck-26-yukinamon",
-   "cents": 1999,
-   "currency": "USD",
-   "store": "Gamers Paradise",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/730026_200w.jpg",
-   "releaseDate": "2026-12-04"
   },
   {
    "kind": "preorder",
@@ -161,6 +137,29 @@
    "currency": "USD",
    "store": "Gamers Guild AZ",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/721534_200w.jpg",
+   "releaseDate": "2027-01-22"
+  },
+  {
+   "kind": "preorder",
+   "cluster": "cards",
+   "region": "US",
+   "title": "Starter Deck 14: The Prince of Saiyan Starter Deck",
+   "url": "https://bandaicompare.com/preorders/starter-deck-14-the-prince-of-saiyan",
+   "cents": 1599,
+   "currency": "USD",
+   "store": "Gamers Guild AZ",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/721537_200w.jpg",
+   "releaseDate": "2027-01-22"
+  },
+  {
+   "kind": "preorder",
+   "cluster": "cards",
+   "region": "US",
+   "title": "Malevolent VII Booster Box",
+   "url": "https://bandaicompare.com/preorders/malevolent-vii",
+   "cents": 11999,
+   "currency": "USD",
+   "store": "COLLECTION REALM",
    "releaseDate": "2027-01-22"
   }
  ]

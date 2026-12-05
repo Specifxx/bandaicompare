@@ -94,7 +94,7 @@ export function CompactCardAds({ ads, page, ebayQuery, tcgplayerUrl, limit = 10 
   const searchMarket = (EBAY_SEARCH_MARKETS as readonly string[]).includes(market) ? (market as (typeof EBAY_SEARCH_MARKETS)[number]) : "US";
   const tag = `${page}-mini`;
   return (
-    <aside data-ad aria-label={showAmazon ? "Sponsored listings on eBay, TCGplayer and Amazon" : "Sponsored listings on eBay and TCGplayer"} className="ad-box grid gap-2 p-2 lg:grid-cols-2">
+    <aside data-ad aria-label={showAmazon ? "Ad: listings on eBay, TCGplayer and Amazon" : "Ad: listings on eBay and TCGplayer"} className="ad-box grid gap-2 p-2 lg:grid-cols-2">
       {showEbay && (
         <MiniRow
           brand={<EbayWord className="text-base" />}
@@ -128,7 +128,7 @@ export function CompactCardAds({ ads, page, ebayQuery, tcgplayerUrl, limit = 10 
       )}
       <p className="flex items-center gap-2 text-xs leading-tight text-muted lg:col-span-2">
         <AdLabel />
-        <span>Sponsored: {SITE.name} may earn a commission from eBay{showAmazon ? ", Amazon" : ""} and TCGplayer purchases, at no cost to you.{showAmazon ? " As an Amazon Associate we earn from qualifying purchases." : ""}{ebayMarket !== market && showEbay ? " eBay tiles from eBay US." : ""}{market !== "US" && showTcg ? " TCGplayer prices in US$." : ""}</span>
+        <span>Ad: {SITE.name} may earn a commission from eBay{showAmazon ? ", Amazon" : ""} and TCGplayer purchases, at no cost to you.{showAmazon ? " As an Amazon Associate we earn from qualifying purchases." : ""}{ebayMarket !== market && showEbay ? " eBay tiles from eBay US." : ""}{market !== "US" && showTcg ? " TCGplayer prices in US$." : ""}</span>
       </p>
     </aside>
   );

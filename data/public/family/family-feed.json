@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "bandai",
- "generatedAt": "2026-12-04T04:19:40.938Z",
+ "generatedAt": "2026-12-05T11:59:49.411Z",
  "links": {
   "US": {
    "deals": "https://bandaicompare.com/black-friday",
@@ -19,9 +19,9 @@
    "currency": "USD",
    "store": "Many Realms",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/714370_200w.jpg",
-   "refCents": 21151,
+   "refCents": 19211,
    "refLabel": "TCGplayer market price",
-   "savingPct": 43
+   "savingPct": 38
   },
   {
    "kind": "deal",
@@ -69,15 +69,15 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
-   "title": "Chain of Liberation Booster Box",
-   "url": "https://bandaicompare.com/card/chain-of-liberation-booster-box",
-   "cents": 14000,
+   "title": "Awakened Pulse Booster Box",
+   "url": "https://bandaicompare.com/card/awakened-pulse-booster-box",
+   "cents": 29999,
    "currency": "USD",
-   "store": "Dragon Egg Games",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/601119_200w.jpg",
-   "refCents": 15631,
+   "store": "Double Infinity Gaming",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/535546_200w.jpg",
+   "refCents": 34387,
    "refLabel": "TCGplayer market price",
-   "savingPct": 10
+   "savingPct": 13
   },
   {
    "kind": "deal",
@@ -99,9 +99,9 @@
    "region": "US",
    "title": "Ignition of X Booster Box",
    "url": "https://bandaicompare.com/preorders/ignition-of-x",
-   "cents": 7999,
+   "cents": 9499,
    "currency": "USD",
-   "store": "Phantomich",
+   "store": "Many Realms",
    "releaseDate": "2026-12-11"
   },
   {

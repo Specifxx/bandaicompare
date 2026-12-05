@@ -77,8 +77,8 @@ export function PriceTable({ offers, fx, productId, page, compact = false, maxRo
   const { market, setMarket } = useMarket();
   const [showOut, setShowOut] = useState(false);
   // Cheapest first, whatever its source (mobile test BUG-02, 2026-12-02): the cheapest row leads with the loud Best price
-  // tag, then the other in-stock stores by delivered total; eBay, TCGplayer and Amazon sit in a labelled
-  // "Marketplaces · Ad" block below them. Amazon is drawn exactly like a store row, with the same button, tagged "Ad"
+  // tag, then the other in-stock stores by delivered total; eBay, TCGplayer and Amazon lead the table as ordinary rows
+  // (owner, 2026-12-05). Amazon is drawn exactly like a store row, with the same button, tagged "Ad"
   // (owner, 2026-11-01), and with no Amazon price there is no row (owner, 2026-11-12); Amazon is never ranked and
   // never the cheapest. Both marketplaces keep the store row's thumbs and cart button (lib/cart-list.ts: manual lines
   // on their tagged links).
@@ -118,8 +118,8 @@ export function PriceTable({ offers, fx, productId, page, compact = false, maxRo
   const live = [...inStock, ...refs, ...stale];
   // Out-of-stock rows show when asked, or when nothing is in stock at all.
   const unfold = showOut || live.length === 0;
-  // BUG-02 (2026-12-02): cheapest first, whatever its source, on the full page AND in the quick view; the marketplaces sit in
-  // a labelled block below the cheapest stores. `display` (lib/price-rows.ts) already leads with the cheapest row.
+  // BUG-02 (2026-12-02): cheapest first, whatever its source, on the full page AND in the quick view; marketplaces are
+  // ordinary rows at the top (owner, 2026-12-05). `display` (lib/price-rows.ts) already leads with the cheapest row.
   const uncapped = compact ? rows.slice(0, maxRows ?? 6) : unfold ? rows : rows.filter((o) => live.includes(o));
   const shown = maxRows ? uncapped.slice(0, maxRows) : uncapped;
   const moreRows = maxRows ? uncapped.length - shown.length + (compact || unfold ? 0 : outOfStock.length) : 0;
@@ -150,8 +150,7 @@ export function PriceTable({ offers, fx, productId, page, compact = false, maxRo
     </tr>
   ) : null;
   // The table leads with the cheapest row (whatever its source), then the other in-stock stores by delivered total; eBay,
-  // TCGplayer and Amazon sit in a labelled "Marketplaces · Ad" block below them — except a cheapest eBay / TCGplayer row,
-  // which leads the table with the loud Best price tag (owner, 2026-12-02).
+  // TCGplayer and Amazon lead the table as ordinary rows, each tagged "Ad" (owner, 2026-12-05).
   const isMarket = (o: Offer) => o.source === "ebay" || o.source === "tcgplayer";
   const leadRows = cheapest && shown.includes(cheapest) ? [cheapest] : [];
   const storeRows = shown.filter((o) => !isMarket(o) && o.inStock && o !== cheapest);
@@ -223,17 +222,11 @@ export function PriceTable({ offers, fx, productId, page, compact = false, maxRo
           </tr>
         </thead>
         <tbody>
-          {leadRows.map((o) => row(o, shown.indexOf(o)))}
-          {storeRows.map((o) => row(o, shown.indexOf(o)))}
-          {(marketRows.length > 0 || amazonRow) && (
-            <tr className="border-t border-line bg-raised" data-marketplaces>
-              <th colSpan={4} scope="rowgroup" className="px-3 py-1.5 text-left text-xs font-semibold uppercase tracking-wide text-muted">
-                Marketplaces <span className="ad-pill ml-1 normal-case">Ad</span>
-              </th>
-            </tr>
-          )}
-          {marketRows.map((o) => row(o, shown.indexOf(o)))}
+          {/* Owner, 2026-12-05: eBay, TCGplayer and Amazon blend in as ordinary price rows at the TOP of the table (no "Marketplaces"
+              block below the stores). The cheapest row still leads its group with the Best price tag; stores keep their price order. */}
+          {[...leadRows.filter(isMarket), ...marketRows].map((o) => row(o, shown.indexOf(o)))}
           {amazonRow}
+          {[...leadRows.filter((o) => !isMarket(o)), ...storeRows].map((o) => row(o, shown.indexOf(o)))}
           {outRows.map((o) => row(o, shown.indexOf(o)))}
         </tbody>
       </table>

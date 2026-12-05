@@ -1769,3 +1769,9 @@ Two refusals found on the way: `isForeign` now reads a bracketed "(DE)", "[FR]" 
 it never matched after a space) and the German and Spanish names of languages ("Japanisch", "Japonés", "Japonais"…), so a
 "24er Display Japanisch" can never sit on the English box's page. On the 723 probe sample titles: 39 English listings
 now match, no earlier match changed.
+
+## 2026-12-05: Paid rows blend in as ordinary price rows
+
+2026-12-05, owner (Bill): paid rows blend in as ordinary price rows at the top; only the Best price tag and a small Ad tag remain; no coloured or larger pinned rows.
+
+The eBay, TCGplayer and Amazon rows keep their place above the stores and wear the store rows' button classes. A paid row is never tinted, and the blue TCGplayer and "Ad" buttons are gone from the table. The "Sponsored" labels on the strips near the table are now "Ad".

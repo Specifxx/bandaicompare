@@ -6,6 +6,7 @@ import { canon, abs } from "@/lib/site";
 import { fitTitle } from "@/lib/seo-title";
 import { lineBySlug } from "@/lib/lines";
 import { GAME_TYPE_MIN, gameTypeHubs, gameView } from "@/lib/game-hubs";
+import { compareSlugForLine } from "@/lib/compare-landing";
 import { productsInSet, refCents } from "@/lib/data";
 import { money, shortDate } from "@/lib/format";
 import { TileGrid } from "@/components/ProductTile";
@@ -49,6 +50,8 @@ export default function GamePage({ params }: { params: { slug: string } }) {
           <Link key={h.slug} href={`/games/${line.slug}/${h.slug}`} className="chip">{h.label} <span className="text-muted">· {h.items.length}</span></Link>
         ))}
       </nav>
+
+      <p className="-mt-2 text-sm"><Link className="link font-semibold" href={`/${compareSlugForLine(line.id)}`}>Compare {line.short} card prices →</Link></p>
 
       {v.boxes.length > 0 && (
         <section>

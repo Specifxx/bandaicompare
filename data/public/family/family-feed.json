@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "bandai",
- "generatedAt": "2026-12-05T11:59:49.411Z",
+ "generatedAt": "2026-12-06T11:56:27.644Z",
  "links": {
   "US": {
    "deals": "https://bandaicompare.com/black-friday",
@@ -19,9 +19,23 @@
    "currency": "USD",
    "store": "Many Realms",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/714370_200w.jpg",
-   "refCents": 19211,
+   "refCents": 17884,
    "refLabel": "TCGplayer market price",
-   "savingPct": 38
+   "savingPct": 33
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
+   "title": "Beelzemon Advanced Starter Deck",
+   "url": "https://bandaicompare.com/card/beelzemon-advanced-starter-deck",
+   "cents": 5999,
+   "currency": "USD",
+   "store": "Gaming Giant",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/455949_200w.jpg",
+   "refCents": 8845,
+   "refLabel": "TCGplayer market price",
+   "savingPct": 32
   },
   {
    "kind": "deal",
@@ -50,20 +64,6 @@
    "refCents": 7899,
    "refLabel": "TCGplayer market price",
    "savingPct": 24
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
-   "title": "Kaiju No. 8 - Booster Box",
-   "url": "https://bandaicompare.com/card/kaiju-no-8-booster-box",
-   "cents": 8000,
-   "currency": "USD",
-   "store": "Dynamic Card Collectors",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/625081_200w.jpg",
-   "refCents": 9860,
-   "refLabel": "TCGplayer market price",
-   "savingPct": 19
   },
   {
    "kind": "deal",

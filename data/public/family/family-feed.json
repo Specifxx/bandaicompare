@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "bandai",
- "generatedAt": "2026-12-07T13:25:21.857Z",
+ "generatedAt": "2026-12-08T14:27:30.627Z",
  "links": {
   "US": {
    "deals": "https://bandaicompare.com/black-friday",
@@ -47,23 +47,9 @@
    "currency": "USD",
    "store": "Dynamic Card Collectors",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/635348_200w.jpg",
-   "refCents": 7872,
+   "refCents": 7919,
    "refLabel": "TCGplayer market price",
    "savingPct": 24
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
-   "title": "My Hero Academia Special Booster - Booster Box",
-   "url": "https://bandaicompare.com/card/my-hero-academia-special-booster-booster-box",
-   "cents": 11999,
-   "currency": "USD",
-   "store": "Many Realms",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/714370_200w.jpg",
-   "refCents": 15589,
-   "refLabel": "TCGplayer market price",
-   "savingPct": 23
   },
   {
    "kind": "deal",
@@ -94,14 +80,40 @@
    "savingPct": 9
   },
   {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
+   "title": "My Hero Academia Special Booster - Booster Box Case",
+   "url": "https://bandaicompare.com/card/my-hero-academia-special-booster-booster-box-case",
+   "cents": 169999,
+   "currency": "USD",
+   "store": "COLLECTION REALM",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/714369_200w.jpg",
+   "refCents": 185920,
+   "refLabel": "TCGplayer market price",
+   "savingPct": 9
+  },
+  {
    "kind": "preorder",
    "cluster": "cards",
    "region": "US",
    "title": "Ignition of X Booster Box",
    "url": "https://bandaicompare.com/preorders/ignition-of-x",
-   "cents": 9499,
+   "cents": 6999,
    "currency": "USD",
-   "store": "Many Realms",
+   "store": "Sparks Trading Cards",
+   "releaseDate": "2026-12-11"
+  },
+  {
+   "kind": "preorder",
+   "cluster": "cards",
+   "region": "US",
+   "title": "UE25BT: My Hero Academia Special Booster Booster Box",
+   "url": "https://bandaicompare.com/preorders/ue25bt-my-hero-academia-special-booster",
+   "cents": 9999,
+   "currency": "USD",
+   "store": "COLLECTION REALM",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/714370_200w.jpg",
    "releaseDate": "2026-12-11"
   },
   {
@@ -113,18 +125,6 @@
    "cents": 11976,
    "currency": "USD",
    "store": "Gamers Guild AZ",
-   "releaseDate": "2026-12-11"
-  },
-  {
-   "kind": "preorder",
-   "cluster": "cards",
-   "region": "US",
-   "title": "UE25BT: My Hero Academia Special Booster Booster Box",
-   "url": "https://bandaicompare.com/preorders/ue25bt-my-hero-academia-special-booster",
-   "cents": 11999,
-   "currency": "USD",
-   "store": "Many Realms",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/714370_200w.jpg",
    "releaseDate": "2026-12-11"
   },
   {

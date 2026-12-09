@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "bandai",
- "generatedAt": "2026-12-08T14:27:30.627Z",
+ "generatedAt": "2026-12-09T16:43:56.343Z",
  "links": {
   "US": {
    "deals": "https://bandaicompare.com/black-friday",
@@ -19,7 +19,7 @@
    "currency": "USD",
    "store": "Gaming Giant",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/455949_200w.jpg",
-   "refCents": 8845,
+   "refCents": 8817,
    "refLabel": "TCGplayer market price",
    "savingPct": 32
   },
@@ -89,9 +89,9 @@
    "currency": "USD",
    "store": "COLLECTION REALM",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/714369_200w.jpg",
-   "refCents": 185920,
+   "refCents": 185183,
    "refLabel": "TCGplayer market price",
-   "savingPct": 9
+   "savingPct": 8
   },
   {
    "kind": "preorder",

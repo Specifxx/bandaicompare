@@ -98,10 +98,10 @@ export const SITE: SiteConfig = {
     singlesCategoryId: "183454",
     sealedCategoryId: "183456",
     minPriceUsd: 10,
-    // Cyberpunk Compare's eBay app (owner, 2026-11-03), shared three ways since 2026-11-10 (owner):
-    // MotorCompare 3,300, BandaiCompare 1,000, Cyberpunk Compare 600. The 191 kept sealed products
-    // spend 764. Off until EBAY_CLIENT_ID / EBAY_CLIENT_SECRET (Cyberpunk's values) exist. Raise only with the owner.
-    dailyBudget: 1000,
+    // Cyberpunk Compare's eBay app (owner, 2026-11-03). 0 since 2026-12-09 (owner: give the spare calls to MTG Compare): this site
+    // merged into TCG Prices, which never shows an eBay price, and it spent 0 a day for weeks. The app's 5,000 a day are now
+    // MTG Compare 4,200 and Cyberpunk Compare 600 (MotorCompare paused). Raise only with the owner, and lower MTG's by the same.
+    dailyBudget: 0,
     runHourUtc: 3,
   },
 

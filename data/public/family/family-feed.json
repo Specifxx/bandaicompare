@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "bandai",
- "generatedAt": "2026-12-09T16:43:56.343Z",
+ "generatedAt": "2026-12-10T18:11:44.296Z",
  "links": {
   "US": {
    "deals": "https://bandaicompare.com/black-friday",
@@ -19,7 +19,7 @@
    "currency": "USD",
    "store": "Gaming Giant",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/455949_200w.jpg",
-   "refCents": 8817,
+   "refCents": 8789,
    "refLabel": "TCGplayer market price",
    "savingPct": 32
   },
@@ -33,9 +33,9 @@
    "currency": "USD",
    "store": "Devastation Store",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/624229_200w.jpg",
-   "refCents": 9544,
+   "refCents": 9672,
    "refLabel": "TCGplayer market price",
-   "savingPct": 27
+   "savingPct": 28
   },
   {
    "kind": "deal",
@@ -61,7 +61,7 @@
    "currency": "USD",
    "store": "Double Infinity Gaming",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/535546_200w.jpg",
-   "refCents": 34387,
+   "refCents": 34415,
    "refLabel": "TCGplayer market price",
    "savingPct": 13
   },
@@ -110,9 +110,9 @@
    "region": "US",
    "title": "UE25BT: My Hero Academia Special Booster Booster Box",
    "url": "https://bandaicompare.com/preorders/ue25bt-my-hero-academia-special-booster",
-   "cents": 9999,
+   "cents": 8499,
    "currency": "USD",
-   "store": "COLLECTION REALM",
+   "store": "The Card Coop",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/714370_200w.jpg",
    "releaseDate": "2026-12-11"
   },

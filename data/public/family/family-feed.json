@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "bandai",
- "generatedAt": "2026-12-10T18:11:44.296Z",
+ "generatedAt": "2026-12-11T19:35:43.906Z",
  "links": {
   "US": {
    "deals": "https://bandaicompare.com/black-friday",
@@ -47,9 +47,23 @@
    "currency": "USD",
    "store": "Dynamic Card Collectors",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/635348_200w.jpg",
-   "refCents": 7919,
+   "refCents": 7875,
    "refLabel": "TCGplayer market price",
    "savingPct": 24
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
+   "title": "Bleach: Thousand-Year Blood War Vol. 3 - Booster Display",
+   "url": "https://bandaicompare.com/card/bleach-thousand-year-blood-war-vol-3-booster-display",
+   "cents": 8999,
+   "currency": "USD",
+   "store": "The Card Coop",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/708750_200w.jpg",
+   "refCents": 11222,
+   "refLabel": "TCGplayer market price",
+   "savingPct": 20
   },
   {
    "kind": "deal",
@@ -78,54 +92,6 @@
    "refCents": 104749,
    "refLabel": "TCGplayer market price",
    "savingPct": 9
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
-   "title": "My Hero Academia Special Booster - Booster Box Case",
-   "url": "https://bandaicompare.com/card/my-hero-academia-special-booster-booster-box-case",
-   "cents": 169999,
-   "currency": "USD",
-   "store": "COLLECTION REALM",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/714369_200w.jpg",
-   "refCents": 185183,
-   "refLabel": "TCGplayer market price",
-   "savingPct": 8
-  },
-  {
-   "kind": "preorder",
-   "cluster": "cards",
-   "region": "US",
-   "title": "Ignition of X Booster Box",
-   "url": "https://bandaicompare.com/preorders/ignition-of-x",
-   "cents": 6999,
-   "currency": "USD",
-   "store": "Sparks Trading Cards",
-   "releaseDate": "2026-12-11"
-  },
-  {
-   "kind": "preorder",
-   "cluster": "cards",
-   "region": "US",
-   "title": "UE25BT: My Hero Academia Special Booster Booster Box",
-   "url": "https://bandaicompare.com/preorders/ue25bt-my-hero-academia-special-booster",
-   "cents": 8499,
-   "currency": "USD",
-   "store": "The Card Coop",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/714370_200w.jpg",
-   "releaseDate": "2026-12-11"
-  },
-  {
-   "kind": "preorder",
-   "cluster": "cards",
-   "region": "US",
-   "title": "Reach the God Booster Box",
-   "url": "https://bandaicompare.com/preorders/reach-the-god",
-   "cents": 11976,
-   "currency": "USD",
-   "store": "Gamers Guild AZ",
-   "releaseDate": "2026-12-11"
   },
   {
    "kind": "preorder",

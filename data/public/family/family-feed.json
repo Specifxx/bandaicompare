@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "bandai",
- "generatedAt": "2026-12-11T19:35:43.906Z",
+ "generatedAt": "2026-12-12T18:13:04.858Z",
  "links": {
   "US": {
    "deals": "https://bandaicompare.com/black-friday",
@@ -33,23 +33,9 @@
    "currency": "USD",
    "store": "Devastation Store",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/624229_200w.jpg",
-   "refCents": 9672,
+   "refCents": 9936,
    "refLabel": "TCGplayer market price",
-   "savingPct": 28
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
-   "title": "Yu Yu Hakusho: Ghost Files - Booster Box",
-   "url": "https://bandaicompare.com/card/yu-yu-hakusho-ghost-files-booster-box",
-   "cents": 6000,
-   "currency": "USD",
-   "store": "Dynamic Card Collectors",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/635348_200w.jpg",
-   "refCents": 7875,
-   "refLabel": "TCGplayer market price",
-   "savingPct": 24
+   "savingPct": 30
   },
   {
    "kind": "deal",
@@ -61,7 +47,7 @@
    "currency": "USD",
    "store": "The Card Coop",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/708750_200w.jpg",
-   "refCents": 11222,
+   "refCents": 11194,
    "refLabel": "TCGplayer market price",
    "savingPct": 20
   },
@@ -78,6 +64,20 @@
    "refCents": 34415,
    "refLabel": "TCGplayer market price",
    "savingPct": 13
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
+   "title": "Chain of Liberation Booster Box",
+   "url": "https://bandaicompare.com/card/chain-of-liberation-booster-box",
+   "cents": 14000,
+   "currency": "USD",
+   "store": "Dragon Egg Games",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/601119_200w.jpg",
+   "refCents": 15929,
+   "refLabel": "TCGplayer market price",
+   "savingPct": 12
   },
   {
    "kind": "deal",

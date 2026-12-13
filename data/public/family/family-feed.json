@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "bandai",
- "generatedAt": "2026-12-12T18:13:04.858Z",
+ "generatedAt": "2026-12-13T17:41:32.247Z",
  "links": {
   "US": {
    "deals": "https://bandaicompare.com/black-friday",
@@ -33,23 +33,23 @@
    "currency": "USD",
    "store": "Devastation Store",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/624229_200w.jpg",
-   "refCents": 9936,
+   "refCents": 10090,
    "refLabel": "TCGplayer market price",
-   "savingPct": 30
+   "savingPct": 31
   },
   {
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
-   "title": "Bleach: Thousand-Year Blood War Vol. 3 - Booster Display",
-   "url": "https://bandaicompare.com/card/bleach-thousand-year-blood-war-vol-3-booster-display",
-   "cents": 8999,
+   "title": "Yu Yu Hakusho: Ghost Files - Booster Box",
+   "url": "https://bandaicompare.com/card/yu-yu-hakusho-ghost-files-booster-box",
+   "cents": 6000,
    "currency": "USD",
-   "store": "The Card Coop",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/708750_200w.jpg",
-   "refCents": 11194,
+   "store": "Dynamic Card Collectors",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/635348_200w.jpg",
+   "refCents": 7902,
    "refLabel": "TCGplayer market price",
-   "savingPct": 20
+   "savingPct": 24
   },
   {
    "kind": "deal",

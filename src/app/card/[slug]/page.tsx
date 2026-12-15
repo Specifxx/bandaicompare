@@ -7,7 +7,8 @@ import { culledSetSlug } from "@/lib/culled";
 import { MERGED, mergedUrl } from "@/lib/merged";
 import { gameHubOfSet, storeLowsOf, historyThrough } from "@/lib/data";
 import { SITE } from "@/site.config";
-import { byValue, historyOf, looseSingleSetId, meta, priceOf, productBySlug, productsInSet, refCents, setById, setBySlug } from "@/lib/data";
+import { relatedPicks } from "@/lib/related-picks";
+import { byValue, summaryOf, historyOf, looseSingleSetId, meta, priceOf, productBySlug, productsInSet, refCents, setById, setBySlug } from "@/lib/data";
 import { imageAt } from "@/lib/image";
 import { money, pct } from "@/lib/format";
 import { buyerRead } from "@/lib/buyer-read";
@@ -98,7 +99,11 @@ export default function CardPage({ params }: { params: { slug: string } }) {
   const m = meta();
   const series = historyOf(p);
   const name = shortName(p.name);
-  const related = byValue(productsInSet(p.setId).filter((x) => x.id !== p.id && x.kind === p.kind)).slice(0, 6);
+  const related = relatedPicks(
+    byValue(productsInSet(p.setId).filter((x) => x.kind === p.kind)),
+    p.id,
+    (id) => summaryOf(id).inStockSources > 0,
+  );
   const inStock = e.offers.filter((o) => o.inStock);
   // "More <type> from <game>" (2026-11-10, more exploring): the same product type in the same game from other sets, most
   // valuable first, as a plain list of links under the set's own products.

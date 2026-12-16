@@ -1,3 +1,5 @@
+import { SetOption } from "@/components/SetOption";
+import { setOptions } from "@/lib/set-option";
 import type { Metadata } from "next";
 import Link from "@/components/Link";
 import { Fragment } from "react";
@@ -104,6 +106,7 @@ export default function CardPage({ params }: { params: { slug: string } }) {
     p.id,
     (id) => summaryOf(id).inStockSources > 0,
   );
+  const options = setOptions(p, e.offers, related, id => summaryOf(id).best, !!set?.upcoming);
   const inStock = e.offers.filter((o) => o.inStock);
   // "More <type> from <game>" (2026-11-10, more exploring): the same product type in the same game from other sets, most
   // valuable first, as a plain list of links under the set's own products.
@@ -224,6 +227,7 @@ export default function CardPage({ params }: { params: { slug: string } }) {
             </div>
             <div className="mb-3"><EbayCallout offers={e.offers} productId={p.id} query={`${SITE.ebay.query} ${name} ${p.number ?? ""}`.trim()} /></div>
 <PriceTable offers={e.offers} fx={m?.fx ?? { USD: 1 }} productId={p.id} page="card" amazon={amazon} image={p.image ? imageAt(p.image, "200w") : null} product={`${name}${p.number ? ` ${p.number}` : ""}`} checkedAt={m?.updatedAt ?? null} />
+              {options.length > 0 && <SetOption options={options} />}
             {SITE.priceAlerts && <PriceAlert site={SITE.key} productId={p.id} prices={lowestByMarket(e.offers)} />}
           </section>
           {/* The one ad placement on a card page (owner, 2026-11-03): the small eBay + TCGplayer pair. Since 2026-11-10 it sits

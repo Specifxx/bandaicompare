@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "bandai",
- "generatedAt": "2026-12-19T09:15:41.876Z",
+ "generatedAt": "2026-12-20T09:25:27.996Z",
  "links": {
   "US": {
    "deals": "https://bandaicompare.com/black-friday",
@@ -19,7 +19,7 @@
    "currency": "USD",
    "store": "Gaming Giant",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/455949_200w.jpg",
-   "refCents": 8697,
+   "refCents": 8633,
    "refLabel": "TCGplayer market price",
    "savingPct": 31
   },
@@ -47,9 +47,9 @@
    "currency": "USD",
    "store": "Dynamic Card Collectors",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/635348_200w.jpg",
-   "refCents": 7929,
+   "refCents": 8032,
    "refLabel": "TCGplayer market price",
-   "savingPct": 24
+   "savingPct": 25
   },
   {
    "kind": "deal",
@@ -75,7 +75,7 @@
    "currency": "USD",
    "store": "Double Infinity Gaming",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/535546_200w.jpg",
-   "refCents": 34415,
+   "refCents": 34479,
    "refLabel": "TCGplayer market price",
    "savingPct": 13
   },

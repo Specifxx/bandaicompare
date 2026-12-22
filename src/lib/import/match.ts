@@ -394,7 +394,9 @@ export function setCodesInTitle(title: string, idx: MatchIndex): Set<number> {
   for (const m of title.matchAll(TITLE_CODE)) {
     const code = `${m[1]}${m[2]}`.toUpperCase();
     if (!/^[A-Z]{2,4}\d{2}$/.test(code)) continue;
-    for (const id of idx.setByCode.get(code) ?? []) out.add(id);
+    // TCGplayer writes Digimon's codes with a hyphen ("LM-06"), and no title's code was ever found among them: "Special
+    // Limited Set Booster Box LM06 - Billion Bullet" sat on the Special Limited Set (2026-12-22).
+    for (const key of [code, `${m[1]}-${m[2]}`.toUpperCase()]) for (const id of idx.setByCode.get(key) ?? []) out.add(id);
   }
   return out;
 }
@@ -451,16 +453,21 @@ export function sealedTitle(title: string): string {
 
 export function matchSealed(title: string, idx: MatchIndex): MatchResult | null {
   const own = matchSealedAs(title, idx);
-  if (own || isForeign(title)) return own;
+  if (own || isForeign(title)) return own && namesAnotherGame(title, own, idx) ? null : own;
   const spelled = sealedTitle(title);
   const m = spelled === title ? null : matchSealedAs(spelled, idx);
-  // Three games share one index: a spelled-out title that names a game must be that game's product
-  // ("Dragon Ball Super: Wild Resurgence (BT21) - Display" is not Digimon's Resurgence box).
-  const line = m && idx.setLine?.get(m.product.setId);
-  if (m && line) for (const [id, re] of LINE_WORDS) if (id !== line && re.test(title)) return null;
-  return m;
+  return m && namesAnotherGame(title, m, idx) ? null : m;
 }
-const LINE_WORDS: [string, RegExp][] = [["ua", /union\s*arena/i], ["fw", /dragon\s*ball|fusion\s*world/i], ["dg", /digimon/i]];
+
+/** Three games share one index, so a title that names a game must be that game's product: "Dragon Ball Super Card Game
+ *  Zenkai Series Set 04 Wild Resurgence Booster Box (B21)" is not Digimon's Resurgence box. Asked of a title as written
+ *  too since 2026-12-22, when 58 listings of one game sat on another's product, seven of them in stock, and "One Piece -
+ *  Awakening of the New Era - Double Pack" on Digimon's New Awakening pack. */
+function namesAnotherGame(title: string, m: MatchResult, idx: MatchIndex): boolean {
+  const line = idx.setLine?.get(m.product.setId);
+  return line != null && LINE_WORDS.some(([id, re]) => id !== line && re.test(title));
+}
+const LINE_WORDS: [string, RegExp][] = [["ua", /union\s*arena/i], ["fw", /dragon\s*ball|fusion\s*world|\bdbs(?:cg|fw)?\b/i], ["dg", /digimon/i], ["not ours", /\bone[\s-]?piece\b/i]];
 
 function matchSealedAs(title: string, idx: MatchIndex): MatchResult | null {
   if (isForeign(title)) return null;

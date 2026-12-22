@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "bandai",
- "generatedAt": "2026-12-21T10:36:20.115Z",
+ "generatedAt": "2026-12-22T10:15:22.071Z",
  "links": {
   "US": {
    "deals": "https://bandaicompare.com/black-friday",
@@ -9,6 +9,20 @@
   }
  },
  "items": [
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
+   "title": "HUNTER X HUNTER Vol.2 - Booster Box",
+   "url": "https://bandaicompare.com/card/hunter-x-hunter-vol-2-booster-box",
+   "cents": 7000,
+   "currency": "USD",
+   "store": "Devastation Store",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/624229_200w.jpg",
+   "refCents": 10252,
+   "refLabel": "TCGplayer market price",
+   "savingPct": 32
+  },
   {
    "kind": "deal",
    "cluster": "cards",
@@ -27,29 +41,15 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
-   "title": "HUNTER X HUNTER Vol.2 - Booster Box",
-   "url": "https://bandaicompare.com/card/hunter-x-hunter-vol-2-booster-box",
-   "cents": 7000,
-   "currency": "USD",
-   "store": "Devastation Store",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/624229_200w.jpg",
-   "refCents": 10090,
-   "refLabel": "TCGplayer market price",
-   "savingPct": 31
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
    "title": "Yu Yu Hakusho: Ghost Files - Booster Box",
    "url": "https://bandaicompare.com/card/yu-yu-hakusho-ghost-files-booster-box",
    "cents": 6000,
    "currency": "USD",
    "store": "Dynamic Card Collectors",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/635348_200w.jpg",
-   "refCents": 8032,
+   "refCents": 8059,
    "refLabel": "TCGplayer market price",
-   "savingPct": 25
+   "savingPct": 26
   },
   {
    "kind": "deal",

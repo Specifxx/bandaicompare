@@ -245,3 +245,40 @@ test("European shops' Display and Booster titles; language tags and German langu
   assert.ok(isForeign("Caja Fusion World FB11 Brightness of Hope - Japonés"));
   assert.equal(isForeign("Digimon Cyber Eden Booster Box (EN/DE)"), false);
 });
+
+test("three games in one index: a title that names a game is that game's product, and a code is found with TCGplayer's hyphen (2026-12-22)", () => {
+  const gsets: SetInfo[] = [
+    { ...set(60, "Resurgence Booster"), code: "RB01", line: "dg" },
+    { ...set(61, "New Awakening"), code: "BT08", line: "dg" },
+    { ...set(62, "Special Limited Set"), code: "", line: "dg" },
+    { ...set(63, "Billion Bullet"), code: "LM-06", line: "dg" },
+    { ...set(64, "Special Booster"), code: "", line: "ua" },
+    { ...set(65, "Story Booster 01"), code: "SB01", line: "fw" },
+  ];
+  const gidx = buildIndex(
+    [
+      sealed(1, "Resurgence Booster Box", 60),
+      sealed(2, "Resurgence Booster Pack", 60),
+      sealed(3, "New Awakening Booster Pack", 61),
+      sealed(4, "Special Limited Set Booster Box", 62),
+      sealed(5, "Story Booster 01 Booster Pack", 65),
+    ],
+    gsets,
+    "series",
+  );
+  const id = (t: string) => matchSealed(t, gidx)?.product.id ?? null;
+  // Dragon Ball Super Masters' Wild Resurgence stood on Digimon's Resurgence, seven listings of it in stock.
+  assert.equal(id("Dragon Ball Super Card Game - Zenkai Series Set 04 Wild Resurgence Booster Box (B21)"), null);
+  assert.equal(id("Dragonball CG - B21 Zenkai Series 4 Wild Resurgence Booster Box"), null);
+  assert.equal(id("DBS - Wild Resurgence - Booster Pack"), null);
+  assert.equal(id("One Piece - Awakening of the New Era - Double Pack"), null);
+  // "Special Limited Set" is the name of a series too: LM06 is Billion Bullet.
+  assert.equal(id("Digimon Card Game Special Limited Set Booster Box LM06 - Billion Bullet"), null);
+  // Its own game's words, or none, change nothing.
+  assert.equal(id("2023 Digimon Card Game: Resurgence (RB01) Booster Pack"), 2);
+  assert.equal(id("Digimon Resurgence Booster Box"), 1);
+  assert.equal(id("Resurgence Booster Box"), 1);
+  assert.equal(id("Digimon Card Game - New Awakening Booster Pack (BT-08)"), 3);
+  assert.equal(id("Digimon Card Game - Special Limited Set - Booster Box (6 Packs)"), 4);
+  assert.equal(id("Dragon Ball Super Card Game Fusion World Story Booster 01 (SB01) Booster Pack"), 5);
+});

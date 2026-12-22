@@ -1775,3 +1775,23 @@ now match, no earlier match changed.
 2026-12-05, owner (Bill): paid rows blend in as ordinary price rows at the top; only the Best price tag and a small Ad tag remain; no coloured or larger pinned rows.
 
 The eBay, TCGplayer and Amazon rows keep their place above the stores and wear the store rows' button classes. A paid row is never tinted, and the blue TCGplayer and "Ad" buttons are gone from the table. The "Sponsored" labels on the strips near the table are now "Ad".
+
+## 2026-12-22: A listing under a product's name that is something else
+
+TCG Prices shows this import's prices for Digimon, Union Arena and Fusion World, and 13 of the 582 lowest were not the product: a US$0.40 single card
+as the Time Stranger Promo Pack, tournament winner and dash packs at £3.95 as three booster packs, one pack at C$5.99 as a case of Animal Colosseum
+boxes, a £20.95 "Special Limited Set Booster Box LM06 - Billion Bullet" as the Special Limited Set. Gundam, Lorcana, Cyberpunk and YGO Compare had the
+same fault and got the same file today. All 5,282 sealed listings of today's shops were read through the new rules: 206 are refused, each read by eye.
+
+- **`lib/import/stray.ts`** asks after a sealed match whether the listing IS that product, and can only refuse: a card's whole name in front (the import
+  reads every TCGplayer card name, `cardNames`), "Near Mint - Foil" as the option, one pack on the case's page, "in store only", "dented", a ticket. New
+  here, and to be copied to the four others: other packs that carry a set's name (double, winner, dash, power-up, upgrade and memorial packs, index
+  cards), and names that are only shop words. There are cards called "En" and "Release"; without that, "Digimon Card Game EN - Machine Black ST5 Starter
+  Deck" would have gone.
+- **A title that names a game is that game's product**, also as written (`namesAnotherGame` in `lib/import/match.ts`; since 29 Nov it was asked only of
+  the spelled-out title). Dragon Ball Super Masters' Wild Resurgence stood on Digimon's Resurgence, a Union Arena box on a Digimon set, One Piece's
+  Awakening of the New Era on New Awakening: 58 listings, seven of them in stock. "DBS" is Dragon Ball too.
+- **A Digimon code is found**: TCGplayer writes "LM-06", shops "LM06", so no Digimon title was ever checked against its own set's code.
+- The import's log counts them per shop ("left out (another item under a product's name)").
+- Undo: the `strayListing` block in `scripts/import-all.ts`, the two `namesAnotherGame` calls, the hyphen in `setCodesInTitle`. `tests/stray.test.ts`,
+  `tests/match.test.ts`.

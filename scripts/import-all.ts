@@ -15,6 +15,7 @@ import path from "node:path";
 import { SITE } from "@/site.config";
 import type { Catalog, EbayPick, Market, Meta, Offer, PriceEntry, Prices, StoreStatus } from "@/lib/site-types";
 import { CURRENCY } from "@/lib/site-types";
+import { cardNames, strayListing } from "@/lib/import/stray";
 import { loadTcgcsv, referenceCents } from "@/lib/import/tcgcsv";
 import { readDemandSlugs } from "@/lib/import/demand";
 import { focusCatalog } from "@/lib/import/focus";
@@ -111,6 +112,7 @@ async function main() {
   // 2. Stores
   const idx = buildIndex(products, sets, SITE.numberStyle, { rarityMustAgree: SITE.rarityMustAgree, rarityAliases: SITE.rarityAliases, setEditions: SITE.setEditions });
   useSetEditions(sets);
+  const cards = cardNames(loaded.cardNames, SITE.game, sets.map((s) => s.name));
   const storeOffers = new Map<number, Offer[]>();
   const storeStatus: Record<string, StoreStatus> = {};
   const addOffer = (id: number, o: Offer) => {
@@ -128,6 +130,7 @@ async function main() {
           throw new Error(`store charges ${cur}, but is configured for ${store.market} (${CURRENCY[store.market]}) — fix its market in src/content/stores.ts`);
         const items = await fetchStore(store);
         let matched = 0;
+        let strays = 0;
         // Several listings can match one product (NM / foil / pre-order rows):
         // keep the cheapest in-stock one per printing.
         const best = new Map<string, Offer>();
@@ -137,6 +140,11 @@ async function main() {
           const sealed = looksSealed(it.title, it.productType, SITE.numberStyle);
           const m = sealed ? matchSealed(it.title, idx) : matchCard(it.title, idx, `${it.productType} | ${it.tags.join(" | ")}`);
           if (!m) continue;
+          // A title that opens with a card's name, or says sleeves, a brick, a box break, one pack of the box (stray.ts).
+          if (m.product.kind === "sealed" && strayListing(it.title, it.variantTitle, m.product.name, cards)) {
+            strays++;
+            continue;
+          }
           matched++;
           // Price sanity: a store price under a quarter or over four times the
           // TCGplayer reference is far likelier a bad match (or a damaged /
@@ -162,7 +170,7 @@ async function main() {
         }
         for (const [k, o] of best) addOffer(Number(k.split("|")[0]), o);
         storeStatus[store.key] = { ok: true, products: items.length, matched, at: now.toISOString() };
-        console.log(`[store] ${store.key}: ${items.length} listings, ${matched} matched, ${best.size} offers`);
+        console.log(`[store] ${store.key}: ${items.length} listings, ${matched} matched, ${best.size} offers${strays ? `, ${strays} left out (another item under a product's name)` : ""}`);
       } catch (e) {
         const msg = (e as Error).message.slice(0, 300);
         console.warn(`[store] ${store.key} FAILED: ${msg}`);

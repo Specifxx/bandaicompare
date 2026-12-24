@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "bandai",
- "generatedAt": "2026-12-23T10:01:38.304Z",
+ "generatedAt": "2026-12-24T10:23:26.950Z",
  "links": {
   "US": {
    "deals": "https://bandaicompare.com/black-friday",
@@ -126,6 +126,7 @@
    "cents": 11999,
    "currency": "USD",
    "store": "COLLECTION REALM",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/736144_200w.jpg",
    "releaseDate": "2027-01-22"
   }
  ]

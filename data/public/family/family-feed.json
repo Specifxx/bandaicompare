@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "bandai",
- "generatedAt": "2026-12-24T10:23:26.950Z",
+ "generatedAt": "2026-12-25T10:32:43.297Z",
  "links": {
   "US": {
    "deals": "https://bandaicompare.com/black-friday",
@@ -33,9 +33,9 @@
    "currency": "USD",
    "store": "Gaming Giant",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/455949_200w.jpg",
-   "refCents": 8633,
+   "refCents": 8613,
    "refLabel": "TCGplayer market price",
-   "savingPct": 31
+   "savingPct": 30
   },
   {
    "kind": "deal",
@@ -55,15 +55,15 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
-   "title": "Kaiju No. 8 - Booster Box",
-   "url": "https://bandaicompare.com/card/kaiju-no-8-booster-box",
-   "cents": 8000,
+   "title": "Story Booster 02 Booster Box",
+   "url": "https://bandaicompare.com/card/story-booster-02-booster-box",
+   "cents": 21000,
    "currency": "USD",
-   "store": "Dynamic Card Collectors",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/625081_200w.jpg",
-   "refCents": 9890,
+   "store": "Stomping Grounds",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/735951_200w.jpg",
+   "refCents": 24028,
    "refLabel": "TCGplayer market price",
-   "savingPct": 19
+   "savingPct": 13
   },
   {
    "kind": "deal",
@@ -97,6 +97,18 @@
    "kind": "preorder",
    "cluster": "cards",
    "region": "US",
+   "title": "Story Booster 02 Booster Box",
+   "url": "https://bandaicompare.com/preorders/story-booster-02",
+   "cents": 21000,
+   "currency": "USD",
+   "store": "Stomping Grounds",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/735951_200w.jpg",
+   "releaseDate": "2027-01-15"
+  },
+  {
+   "kind": "preorder",
+   "cluster": "cards",
+   "region": "US",
    "title": "Starter Deck 13: The Saiyan Raised on Earth Starter Deck",
    "url": "https://bandaicompare.com/preorders/starter-deck-13-the-saiyan-raised-on-earth",
    "cents": 1599,
@@ -115,6 +127,17 @@
    "currency": "USD",
    "store": "Gamers Guild AZ",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/721537_200w.jpg",
+   "releaseDate": "2027-01-22"
+  },
+  {
+   "kind": "preorder",
+   "cluster": "cards",
+   "region": "US",
+   "title": "UE26BT: GURREN LAGANN Booster Box",
+   "url": "https://bandaicompare.com/preorders/ue26bt-gurren-lagann",
+   "cents": 11000,
+   "currency": "USD",
+   "store": "Stomping Grounds",
    "releaseDate": "2027-01-22"
   },
   {

@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "bandai",
- "generatedAt": "2026-12-31T10:55:03.654Z",
+ "generatedAt": "2027-01-01T11:06:43.329Z",
  "links": {
   "US": {
    "deals": "https://bandaicompare.com/black-friday",
@@ -19,7 +19,7 @@
    "currency": "USD",
    "store": "Devastation Store",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/624229_200w.jpg",
-   "refCents": 10322,
+   "refCents": 10354,
    "refLabel": "TCGplayer market price",
    "savingPct": 32
   },
@@ -33,7 +33,7 @@
    "currency": "USD",
    "store": "Gaming Giant",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/455949_200w.jpg",
-   "refCents": 8434,
+   "refCents": 8419,
    "refLabel": "TCGplayer market price",
    "savingPct": 29
   },
@@ -55,15 +55,15 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
-   "title": "Kaiju No. 8 - Booster Box",
-   "url": "https://bandaicompare.com/card/kaiju-no-8-booster-box",
+   "title": "Data Squad Starter Deck Display",
+   "url": "https://bandaicompare.com/card/data-squad-starter-deck-display",
    "cents": 8000,
    "currency": "USD",
-   "store": "Dynamic Card Collectors",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/625081_200w.jpg",
-   "refCents": 9858,
+   "store": "Nxt Legaci Gaming",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/680508_200w.jpg",
+   "refCents": 9808,
    "refLabel": "TCGplayer market price",
-   "savingPct": 19
+   "savingPct": 18
   },
   {
    "kind": "deal",

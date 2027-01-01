@@ -1795,3 +1795,10 @@ same fault and got the same file today. All 5,282 sealed listings of today's sho
 - The import's log counts them per shop ("left out (another item under a product's name)").
 - Undo: the `strayListing` block in `scripts/import-all.ts`, the two `namesAnotherGame` calls, the hyphen in `setCodesInTitle`. `tests/stray.test.ts`,
   `tests/match.test.ts`.
+
+## 2027-01-01: The feed is read twice a day, not once
+
+Owner: "can we update our price that are not ebay prices twice as frequently as currently pls? expecially tcgplayer".
+
+- `refresh-prices.yml` gains a run at 15:17 UTC. No Amazon call, no release (Mondays included), no eBay (off on every schedule here).
+- It is the price feed TCG Prices reads for Union Arena, Fusion World and Digimon. Undo: delete the added cron line.

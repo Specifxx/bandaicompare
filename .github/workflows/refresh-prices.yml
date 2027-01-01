@@ -10,6 +10,9 @@ name: Refresh prices
 on:
   schedule:
     - cron: "17 3 * * *" # daily: TCG Prices reads this data (stale after 72 h); only Monday releases
+    # Twice a day since 2027-01-01 (owner: "update our price that are not ebay prices twice as frequently"): TCG Prices reads this data. No
+    # eBay or Amazon calls and never a release, Mondays included.
+    - cron: "17 15 * * *"
   workflow_dispatch:
     inputs:
       ebay:
@@ -47,6 +50,7 @@ jobs:
       # Amazon ASINs for the sealed pages' Amazon row (Creators API searchItems, matched by the store matcher; ASINs only,
       # prices are fetched by each Vercel build and never committed: DECISIONS.md 2026-11-05). A no-op until the secrets exist.
       - name: Amazon ASINs (Creators API)
+        if: github.event.schedule != '17 15 * * *'
         continue-on-error: true
         env:
           AMAZON_CREATORS_AU_CLIENT_ID: ${{ secrets.AMAZON_CREATORS_AU_CLIENT_ID }}
@@ -69,6 +73,8 @@ jobs:
         continue-on-error: true
         run: DEMAND_WRITE_ONLY=1 bash scripts/pull-demand.sh bandai data/demand.json
       - name: Commit data (Monday's commit is the weekly release)
+        env:
+          RELEASE: ${{ github.event.schedule != '17 15 * * *' && '1' || '' }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
@@ -79,7 +85,7 @@ jobs:
             exit 0
           fi
           marker=""; note="No marker: it rides Monday's weekly release (owner, 2026-11-19)."
-          if [ "$(date -u +%u)" = "1" ]; then marker=" [deploy]"; note="Monday: the one scheduled production build a week (owner, 2026-11-19)."; fi
+          if [ -n "$RELEASE" ] && [ "$(date -u +%u)" = "1" ]; then marker=" [deploy]"; note="Monday: the one scheduled production build a week (owner, 2026-11-19)."; fi
           git commit -m "data: daily prices $(date -u +%F)${marker}" -m "Written by refresh-prices.yml. ${note}"
           for i in 1 2 3 4; do
             git push origin HEAD:main && exit 0
